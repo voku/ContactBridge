@@ -497,9 +497,10 @@ const restoreDatabaseBackup = (payload: unknown) => {
     throw new Error('Backup payload is missing table data.');
   }
 
+  const { tables } = payload;
   const normalizedTables = Object.fromEntries(BACKUP_TABLES.map((tableName) => [
     tableName,
-    normalizeBackupTableRows(tableName, payload.tables[tableName])
+    normalizeBackupTableRows(tableName, tables[tableName])
   ]));
 
   sqlite.transaction(() => {
@@ -2820,7 +2821,7 @@ async function startServer() {
   });
 
   app.post("/api/capture/manual/batch", (req, res) => {
-    const profiles = Array.isArray(req.body?.profiles) ? req.body.profiles : null;
+    const profiles: unknown[] | null = Array.isArray(req.body?.profiles) ? req.body.profiles : null;
     if (!profiles?.length) {
       return res.status(400).json({ error: 'At least one profile is required for batch capture.' });
     }

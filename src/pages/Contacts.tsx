@@ -7,7 +7,8 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
-import { Search, Github, Twitter, Linkedin, Link2, Hash, CheckSquare, Trash2, Download, StickyNote, Mail } from 'lucide-react';
+import { Search, Link2, Hash, CheckSquare, Trash2, Download, StickyNote, Mail } from 'lucide-react';
+import { Github, Twitter, Linkedin } from '../components/BrandIcons';
 import { toast } from 'sonner';
 import { apiUrl } from '@/lib/api';
 
@@ -421,7 +422,7 @@ export default function Contacts() {
                   </div>
                 )}
                 <Avatar className="h-20 w-20">
-                  <AvatarImage src={c.profiles[0]?.avatarUrl} />
+                  <AvatarImage src={c.profiles[0]?.avatarUrl ?? undefined} />
                   <AvatarFallback>{c.canonicalName?.slice(0, 2).toUpperCase()}</AvatarFallback>
                 </Avatar>
                 <div>
