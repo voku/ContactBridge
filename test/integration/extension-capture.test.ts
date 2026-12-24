@@ -355,7 +355,7 @@ test('handleBackgroundMessage routes visible profile imports through script inje
 
 test('registerSidePanelAction enables click-to-open side panel behavior', async () => {
   const calls: Array<{ type: string; payload: any }> = [];
-  let actionClickListener: ((tab: { windowId?: number }) => void) | null = null;
+  let actionClickListener = null as ((tab: { windowId?: number }) => void) | null;
   const chromeApi = {
     action: {
       onClicked: {
@@ -394,7 +394,7 @@ test('registerSidePanelAction enables click-to-open side panel behavior', async 
 });
 
 test('registerSidePanelAction warns when no browser window is available', async () => {
-  let actionClickListener: ((tab: { windowId?: number }) => void) | null = null;
+  let actionClickListener = null as ((tab: { windowId?: number }) => void) | null;
   const warnings: string[] = [];
   const chromeApi = {
     action: {
