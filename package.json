@@ -5,7 +5,7 @@
   "description": "Local-first beta contact hub for supported imports, manual capture, review, and CSV/JSON/VCF exports.",
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": "^22.14.0 || >=23.6.0"
   },
   "scripts": {
     "dev": "tsx server.ts",
