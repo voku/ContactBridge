@@ -1336,6 +1336,11 @@ async function startServer() {
     }
   }));
   app.use(express.json({ limit: '100kb' }));
+  // Express 5 leaves req.body undefined without a JSON body; the routes expect an object.
+  app.use((req, _res, next) => {
+    req.body ??= {};
+    next();
+  });
 
   // --- API ROUTES ---
   app.get("/api/health", (req, res) => {
@@ -2895,12 +2900,14 @@ async function startServer() {
   } else if (process.env.CONTACTBRIDGE_DISABLE_FRONTEND !== '1') {
     const distPath = path.join(process.cwd(), 'dist');
     app.use(express.static(distPath));
-    app.get('*', (req, res) => {
-      res.sendFile(path.join(distPath, 'index.html'));
+    app.get('/{*splat}', (req, res) => {
+      res.sendFile('index.html', { root: distPath });
     });
   }
 
-  app.listen(PORT, "0.0.0.0", () => {
+  app.listen(PORT, "0.0.0.0", (error?: Error) => {
+    // Express 5 passes listen errors (e.g. port in use) to this callback.
+    if (error) throw error;
     console.log(`Server running on http://localhost:${PORT}`);
   });
 }
